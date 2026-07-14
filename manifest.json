@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "GPhotos Dedupe (Local)",
+  "version": "2.7.0",
+  "description": "Local near-duplicate finder for photos.google.com - scans, hashes, and clusters photos to detect duplicates",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://photos.google.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://photos.google.com/*"
+      ],
+      "js": [
+        "src/content-bundle.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/128.png",
+    "48": "icons/128.png",
+    "128": "icons/128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*"
+      ],
+      "matches": [
+        "https://photos.google.com/*"
+      ]
+    }
+  ]
+}

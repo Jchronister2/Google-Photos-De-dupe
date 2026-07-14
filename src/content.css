@@ -1,0 +1,279 @@
+/**
+ * Styles for GPhotos Dedupe extension UI
+ * All styles are scoped with #gpd- prefix to avoid conflicts with Google Photos
+ */
+
+/* Floating Action Button (FAB) */
+#gpd-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  /* Maximum z-index to stay on top */
+}
+
+#gpd-fab button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.1);
+  background: #1a73e8;
+  color: #fff;
+  font: 600 16px/56px system-ui, -apple-system, sans-serif;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#gpd-fab button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+#gpd-fab button:active {
+  transform: translateY(0);
+}
+
+/* Badge showing duplicate count */
+#gpd-fab .badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 12px;
+  background: #d93025;
+  color: #fff;
+  font: 700 12px/22px system-ui, -apple-system, sans-serif;
+  text-align: center;
+  padding: 0 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Main panel */
+#gpd-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  max-height: 70vh;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 2147483647;
+  display: none;
+  flex-direction: column;
+}
+
+#gpd-panel header {
+  padding: 16px;
+  border-bottom: 1px solid #e8eaed;
+  font: 600 16px/24px system-ui, -apple-system, sans-serif;
+  color: #202124;
+  background: #f8f9fa;
+  flex-shrink: 0;
+}
+
+/* Groups list container */
+#gpd-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0;
+}
+
+/* Individual duplicate group */
+.gpd-group {
+  padding: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.gpd-group:last-child {
+  border-bottom: none;
+}
+
+.gpd-group:hover {
+  background: #f8f9fa;
+}
+
+/* Row of duplicate images */
+.gpd-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Individual image item */
+.gpd-item {
+  flex: 1;
+  min-width: 100px;
+  max-width: 150px;
+  position: relative;
+}
+
+.gpd-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid #e8eaed;
+  display: block;
+  transition: border-color 0.2s ease;
+}
+
+.gpd-item:hover img {
+  border-color: #1a73e8;
+}
+
+/* Metadata below image */
+.gpd-meta {
+  font: 11px/16px system-ui, -apple-system, sans-serif;
+  color: #5f6368;
+  margin-top: 6px;
+  padding: 4px;
+}
+
+.gpd-meta strong {
+  color: #188038;
+  font-weight: 600;
+}
+
+/* Action buttons */
+#gpd-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e8eaed;
+  background: #f8f9fa;
+  flex-shrink: 0;
+}
+
+#gpd-actions button {
+  flex: 1;
+  border: 1px solid #dadce0;
+  background: #fff;
+  border-radius: 8px;
+  height: 36px;
+  cursor: pointer;
+  font: 500 14px/36px system-ui, -apple-system, sans-serif;
+  color: #1a73e8;
+  transition: all 0.2s ease;
+}
+
+#gpd-actions button:hover {
+  background: #f1f3f4;
+  border-color: #1a73e8;
+}
+
+#gpd-actions button:active {
+  background: #e8eaed;
+}
+
+/* Export button (primary action) */
+#gpd-export {
+  background: #1a73e8 !important;
+  color: #fff !important;
+  border-color: #1a73e8 !important;
+}
+
+#gpd-export:hover {
+  background: #1765cc !important;
+}
+
+/* Scrollbar styling for panel */
+#gpd-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+#gpd-list::-webkit-scrollbar-track {
+  background: #f1f3f4;
+}
+
+#gpd-list::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 4px;
+}
+
+#gpd-list::-webkit-scrollbar-thumb:hover {
+  background: #bdc1c6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #gpd-panel {
+    width: calc(100vw - 32px);
+    max-height: 80vh;
+  }
+
+  .gpd-item {
+    min-width: 80px;
+    max-width: 120px;
+  }
+
+  #gpd-actions {
+    flex-direction: column;
+  }
+
+  #gpd-actions button {
+    width: 100%;
+  }
+}
+
+/* Dark mode support (if user has dark mode enabled) */
+@media (prefers-color-scheme: dark) {
+  #gpd-panel {
+    background: #202124;
+    border-color: #3c4043;
+  }
+
+  #gpd-panel header {
+    background: #292a2d;
+    color: #e8eaed;
+    border-bottom-color: #3c4043;
+  }
+
+  #gpd-list {
+    background: #202124;
+  }
+
+  .gpd-group {
+    border-bottom-color: #3c4043;
+  }
+
+  .gpd-group:hover {
+    background: #292a2d;
+  }
+
+  .gpd-item img {
+    border-color: #3c4043;
+  }
+
+  .gpd-meta {
+    color: #9aa0a6;
+  }
+
+  #gpd-actions {
+    background: #292a2d;
+    border-top-color: #3c4043;
+  }
+
+  #gpd-actions button {
+    background: #292a2d;
+    border-color: #5f6368;
+    color: #8ab4f8;
+  }
+
+  #gpd-actions button:hover {
+    background: #3c4043;
+  }
+
+  #gpd-list::-webkit-scrollbar-track {
+    background: #292a2d;
+  }
+
+  #gpd-list::-webkit-scrollbar-thumb {
+    background: #5f6368;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "google-photos-de-dupe",
+  "version": "2.7.0",
+  "private": true,
+  "description": "Local Chrome extension for reviewing exact and near-duplicate Google Photos images.",
+  "scripts": {
+    "test": "node --check src/content-bundle.js && node --check src/background.js && node scripts/validate-public-release.mjs"
+  },
+  "license": "MIT"
+}
