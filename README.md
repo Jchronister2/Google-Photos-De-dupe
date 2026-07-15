@@ -14,6 +14,18 @@ This project is unofficial and is not affiliated with or endorsed by Google.
 - Stores scan results locally in IndexedDB.
 - Exports duplicate groups to CSV for review.
 
+## Screenshots
+
+These captures render the shipped extension panel against synthetic photos and metadata. They show the review workflow without exposing a real photo library.
+
+### Compare duplicate candidates
+
+![Duplicate photo comparison and keep or delete review](docs/screenshots/duplicate-review.png)
+
+### Review and export selections
+
+![Marked delete candidates and CSV export controls](docs/screenshots/selection-export.png)
+
 ## Privacy and safety
 
 - No analytics, telemetry, or project-operated server.
